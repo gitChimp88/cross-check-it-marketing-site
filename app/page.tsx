@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Cta } from "@/components/Cta";
+import { Footer } from "@/components/Footer";
 import { Waitlist } from "@/components/Waitlist";
 import type { Metadata } from "next";
 import { SITE } from "@/lib/site";
@@ -260,15 +261,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="footer">
-        <div className="container">
-          <span>© {new Date().getFullYear()} Cross Check It</span>
-          <span style={{ display: "flex", gap: 20 }}>
-            <Link href="/blog">Blog</Link>
-            <Link href="/privacy">Privacy</Link>
-          </span>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }

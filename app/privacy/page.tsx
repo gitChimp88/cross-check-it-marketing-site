@@ -9,7 +9,8 @@ export const metadata: Metadata = {
 };
 
 export default function Privacy() {
-  const email = SITE.contactEmail || "[add your contact email in lib/site.ts]";
+  // The email is only mentioned when SITE.contactEmail is set in lib/site.ts.
+  const email = SITE.contactEmail;
   return (
     <>
       <Nav />
@@ -28,8 +29,12 @@ export default function Privacy() {
 
             <h2>1. Who is responsible for your data</h2>
             <p>
-              Cross Check It is the data controller for the personal data described in this policy. You can reach us
-              at <strong>{email}</strong>.
+              Cross Check It is the data controller for the personal data described in this policy.
+              {email && (
+                <>
+                  {" "}You can reach us at <strong>{email}</strong>.
+                </>
+              )}
             </p>
 
             <h2>2. What we collect</h2>
@@ -102,8 +107,14 @@ export default function Privacy() {
               <li>withdraw your consent at any time, without affecting what we did before.</li>
             </ul>
             <p>
-              To use any of these rights, email <strong>{email}</strong>. You can also unsubscribe from any marketing
-              email using the link at the bottom of it. If you are unhappy with how we handle your data, you have the
+              {email ? (
+                <>
+                  To use any of these rights, email <strong>{email}</strong>.
+                </>
+              ) : (
+                <>To use any of these rights, reply to any email we send you.</>
+              )}{" "}
+              You can also unsubscribe from any marketing email using the link at the bottom of it. If you are unhappy with how we handle your data, you have the
               right to complain to your local data protection authority.
             </p>
 
@@ -128,9 +139,6 @@ export default function Privacy() {
               We may update this policy from time to time. The date at the top shows when it last changed. If the
               changes are significant, we will let you know by email.
             </p>
-
-            <h2>13. Contact</h2>
-            <p>Questions about this policy? Email <strong>{email}</strong>.</p>
           </div>
         </article>
       </main>

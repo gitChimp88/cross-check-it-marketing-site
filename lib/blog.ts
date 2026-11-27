@@ -5,41 +5,73 @@ import { marked } from "marked";
 
 const DIR = path.join(process.cwd(), "content", "blog");
 
+// Posts with `draft: true` are hidden on the live site. They show in `npm run dev`,
+// or in a build when SHOW_DRAFTS=1 is set.
+const showDrafts = process.env.NODE_ENV !== "production" || process.env.SHOW_DRAFTS === "1";
+
 export type PostMeta = {
   slug: string;
   title: string;
   date: string;
   description: string;
+  tags: string[];
+  cover?: string;
+  author: string;
+  readingMinutes: number;
+  draft: boolean;
 };
+
+function toDate(v: unknown): string {
+  if (v instanceof Date) return v.toISOString().slice(0, 10);
+  return v ? String(v) : "";
+}
+
+function toTags(v: unknown): string[] {
+  if (Array.isArray(v)) return v.map(String);
+  if (typeof v === "string" && v.trim()) return v.split(",").map((t) => t.trim());
+  return [];
+}
+
+function parseFile(file: string) {
+  const slug = file.replace(/\.md$/, "");
+  const { data, content } = matter(fs.readFileSync(path.join(DIR, file), "utf8"));
+  const words = content.trim().split(/\s+/).length;
+  const meta: PostMeta = {
+    slug,
+    title: String(data.title ?? slug),
+    date: toDate(data.date),
+    description: String(data.description ?? ""),
+    tags: toTags(data.tags),
+    cover: data.cover ? String(data.cover) : undefined,
+    author: String(data.author ?? "The Cross Check It team"),
+    readingMinutes: Math.max(1, Math.round(words / 220)),
+    draft: data.draft === true,
+  };
+  return { meta, content };
+}
+
+export function formatDate(iso: string): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(d);
+}
 
 export function getAllPosts(): PostMeta[] {
   if (!fs.existsSync(DIR)) return [];
   return fs
     .readdirSync(DIR)
-    .filter((f) => f.endsWith(".md"))
-    .map((file) => {
-      const slug = file.replace(/\.md$/, "");
-      const { data } = matter(fs.readFileSync(path.join(DIR, file), "utf8"));
-      return {
-        slug,
-        title: String(data.title ?? slug),
-        date: data.date instanceof Date ? data.date.toISOString().slice(0, 10) : String(data.date ?? ""),
-        description: String(data.description ?? ""),
-      };
-    })
+    .filter((f) => f.endsWith(".md") && !f.startsWith("_"))
+    .map((f) => parseFile(f).meta)
+    .filter((p) => showDrafts || !p.draft)
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
 export async function getPost(slug: string) {
-  const file = path.join(DIR, `${slug}.md`);
-  if (!fs.existsSync(file)) return null;
-  const { data, content } = matter(fs.readFileSync(file, "utf8"));
+  const file = `${slug}.md`;
+  if (slug.startsWith("_") || !fs.existsSync(path.join(DIR, file))) return null;
+  const { meta, content } = parseFile(file);
+  if (meta.draft && !showDrafts) return null;
   const html = await marked.parse(content);
-  return {
-    slug,
-    title: String(data.title ?? slug),
-    date: data.date instanceof Date ? data.date.toISOString().slice(0, 10) : String(data.date ?? ""),
-    description: String(data.description ?? ""),
-    html,
-  };
+  return { ...meta, html };
 }

@@ -3,6 +3,7 @@ import { Nav } from "@/components/Nav";
 import { Cta } from "@/components/Cta";
 import { Footer } from "@/components/Footer";
 import { Waitlist } from "@/components/Waitlist";
+import { TrustTabs } from "@/components/TrustTabs";
 import type { Metadata } from "next";
 import { SITE } from "@/lib/site";
 
@@ -45,7 +46,7 @@ const features = [
 ];
 
 const pillars = [
-  { title: "We only use sources you can trust", body: "Low-quality and unreliable sites are permanently blocked before we even start looking.", active: true },
+  { title: "We only use sources you can trust", body: "Low-quality and unreliable sites are permanently blocked before we even start looking." },
   { title: "You'll always know where it came from", body: "Every result tells you the source, how credible it is, and its political leaning. No hidden agendas. Just transparent, traceable answers." },
   { title: "Not all sources are treated equally", body: "Trusted wire services carry more weight in every answer, while unreliable sites are filtered out before they ever reach you." },
 ];
@@ -155,14 +156,7 @@ export default function Home() {
         <section className="dark-section section">
           <div className="container">
             <h2 className="huge">Fact-check anything, anywhere you read.</h2>
-            <div className="pillars">
-              {pillars.map((p) => (
-                <div className={`pillar${p.active ? " active" : ""}`} key={p.title}>
-                  <h4>{p.title}</h4>
-                  {p.body}
-                </div>
-              ))}
-            </div>
+            <TrustTabs tabs={pillars}>
 
             <div className="dark-card">
               <p className="center-title">Trusted sources, updated daily</p>
@@ -216,6 +210,7 @@ export default function Home() {
                 <p><strong>Weighting updates as reliability shifts</strong>A source's influence isn't fixed forever; it adjusts as its track record changes.</p>
               </div>
             </div>
+            </TrustTabs>
           </div>
         </section>
 

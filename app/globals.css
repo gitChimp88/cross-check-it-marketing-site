@@ -249,6 +249,13 @@ img, svg { max-width: 100%; display: block; }
 .article-body table { width: 100%; border-collapse: collapse; margin: 1.6em 0; font-size: 16px; line-height: 1.45; display: block; overflow-x: auto; }
 .article-body th, .article-body td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid #dcdcdc; }
 .article-body th { font-weight: 600; border-bottom: 2px solid #111; }
+.article-body .faq-box { margin: 2.4em 0 0; background: #fff; border: 1px solid #e4e4e4; border-radius: 28px; padding: 36px 40px 28px; }
+.article-body .faq-box h2 { margin-top: 0; display: flex; align-items: center; gap: 12px; }
+.article-body .faq-box h2::before { content: "?"; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--green); color: #fff; font-size: 20px; font-weight: 600; }
+.article-body .faq-box h3 { margin-top: 0; padding-top: 22px; border-top: 1px solid #ececec; font-size: 19px; }
+.article-body .faq-box h2 + h3 { border-top: 0; padding-top: 8px; }
+.article-body .faq-box p { margin-top: 8px; margin-bottom: 22px; font-size: 18px; color: #333; }
+@media (max-width: 720px) { .article-body .faq-box { padding: 24px 20px 8px; border-radius: 20px; } }
 
 .article-cta { margin-top: 64px; background: #000; color: #fff; border-radius: 32px; padding: 40px; display: grid; gap: 14px; justify-items: start; }
 .article-cta h2 { font-size: clamp(20px, 2.8vw, 28px); letter-spacing: -0.035em; font-weight: 500; line-height: 1.1; }

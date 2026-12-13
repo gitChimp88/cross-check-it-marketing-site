@@ -1,5 +1,5 @@
 ---
-title: "How to tell if an article is peer reviewed (5-minute check)"
+title: "How to tell if an article is peer reviewed (5-minute check)" 
 date: 2026-12-13
 description: "Check whether a study is really peer reviewed in five minutes: journal checks, preprints, predatory journals and retractions, with free tools."
 tags: [Guides, Research]

@@ -56,10 +56,22 @@ export default async function PostPage({ params }: Props) {
     author: { "@type": "Organization", name: post.author },
     publisher: { "@type": "Organization", name: SITE.name },
   };
+  const faqLd = post.faq.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: post.faq.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
+      }
+    : null;
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />}
       <Nav />
       <main className="container">
         <article className="article">

@@ -4,6 +4,7 @@ date: 2026-12-13
 description: "Check whether a study is really peer reviewed in five minutes: journal checks, preprints, predatory journals and retractions, with free tools."
 tags: [Guides, Research]
 author: The Cross Check It team
+cover: /blog/how-to-tell-if-an-article-is-peer-reviewed.jpg
 ---
 
 "A new study shows…" is one of the most persuasive phrases in a headline. It is also one of the least checked. Library guides explain how to tell if an article is peer reviewed when you are searching a university database, but most of us meet research somewhere else: in a news story, a social media post or a screenshot of a PDF.

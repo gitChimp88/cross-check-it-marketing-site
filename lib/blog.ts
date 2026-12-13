@@ -72,6 +72,28 @@ export async function getPost(slug: string) {
   if (slug.startsWith("_") || !fs.existsSync(path.join(DIR, file))) return null;
   const { meta, content } = parseFile(file);
   if (meta.draft && !showDrafts) return null;
-  const html = await marked.parse(content);
-  return { ...meta, html };
+  const { html, faq } = wrapFaq(await marked.parse(content));
+  return { ...meta, html, faq };
+}
+
+export type FaqItem = { question: string; answer: string };
+
+const stripTags = (s: string) =>
+  s.replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+
+// A post section headed "## FAQ" (or "## Frequently asked questions") is put in its own box,
+// and its "### question" + answer pairs are returned for FAQPage structured data.
+function wrapFaq(html: string): { html: string; faq: FaqItem[] } {
+  const start = html.search(/<h2[^>]*>\s*(FAQ|FAQs|Frequently asked questions)\s*<\/h2>/i);
+  if (start === -1) return { html, faq: [] };
+  const rest = html.slice(start);
+  const next = rest.slice(1).search(/<h2[\s>]/);
+  const end = next === -1 ? html.length : start + 1 + next;
+  const section = html.slice(start, end);
+  const faq: FaqItem[] = [];
+  for (const part of section.split(/<h3[^>]*>/).slice(1)) {
+    const [q, a = ""] = part.split(/<\/h3>/);
+    if (stripTags(q) && stripTags(a)) faq.push({ question: stripTags(q), answer: stripTags(a) });
+  }
+  return { html: `${html.slice(0, start)}<section class="faq-box">${section}</section>${html.slice(end)}`, faq };
 }
